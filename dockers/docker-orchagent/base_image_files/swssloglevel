@@ -8,7 +8,11 @@ function help()
     echo -e "Usage: $0 -n [0 to $(($NUM_ASIC-1))] [OPTION]... " 1>&2; exit 1;
 }
 
-DOCKER_EXEC_FLAGS="i"
+DOCKER_EXEC_FLAGS=''
+# Determine whether stdin is on a terminal
+if [ -t 0 ] ; then
+    DOCKER_EXEC_FLAGS+="i"
+fi
 
 # Determine whether stdout is on a terminal
 if [ -t 1 ] ; then
